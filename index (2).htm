@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nary Recarga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b2cff">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#5a00a8,#0b0014);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:#12001f;
+  border-radius:26px;
+  padding:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.85);
+}
+
+.logo{
+  height:110px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:12px;
+}
+.logo img{
+  max-height:100%;
+  max-width:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 0 18px #7b2cff);
+}
+
+h2{text-align:center;margin:10px 0 16px}
+
+/* OPERADORAS */
+.operadoras{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:12px;
+}
+.op{
+  height:120px;
+  border-radius:18px;
+  overflow:hidden;
+  border:3px solid transparent;
+  cursor:pointer;
+  background:#000;
+}
+.op img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.op.ativa{
+  border-color:#7b2cff;
+}
+
+/* FORM */
+input,select,button,a{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+  text-align:center;
+}
+
+input,select{
+  background:#1f0033;
+  color:#fff;
+}
+
+button{
+  background:linear-gradient(135deg,#7b2cff,#b46bff);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.secundario{background:#2a2a2a}
+
+.whats{
+  background:#25D366;
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+  display:block;
+}
+
+.qr{
+  margin:15px auto;
+  background:#fff;
+  padding:10px;
+  border-radius:12px;
+  width:220px;
+}
+
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div id="telaLogin">
+    <div class="logo"><img src="logo.png"></div>
+    <h2>Login Admin</h2>
+    <input id="senhaAdmin" type="password" placeholder="Senha do admin">
+    <button onclick="loginAdmin()">Entrar</button>
+  </div>
+
+  <!-- APP -->
+  <div id="telaApp" class="hidden">
+    <div class="logo"><img src="logo.png"></div>
+    <h2>Escolha a Operadora</h2>
+
+    <div class="operadoras">
+      <!-- CLARO -->
+      <div class="op ativa" onclick="setOp('CLARO',this)">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBw8QDw0NDw4NDw8PDw8PDw0QDw8QEA8QFREWFxURFRUYHSggGB0lHxYVITEiJSkrLi4vFx8zRDUsNygtMysB...TRUNCADO_PARA_VISUALIZACAO...">
+      </div>
+
+      <!-- TIM -->
+      <div class="op" onclick="setOp('TIM',this)">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAACaCAMAAAD8SyGRAAABU1BMVEULPYb////+AA0JPYj///78//8LPYT//f////wJPoQKPYkLPIrsBhFyIVIAP4ELPYDtCBygtM0AKH8AOH9gKFalu8n///f/...TRUNCADO_PARA_VISUALIZACAO...">
+      </div>
+    </div>
+
+    <input id="numero" placeholder="Número do celular">
+
+    <select id="valor">
+      <option value="20">Recarga R$20</option>
+      <option value="30">Recarga R$30</option>
+      <option value="50">Recarga R$50</option>
+      <option value="100">Recarga R$100</option>
+    </select>
+
+    <button onclick="confirmar()">Confirmar Recarga</button>
+  </div>
+
+  <!-- PAGAMENTO -->
+  <div id="telaPagamento" class="hidden">
+    <h2>Pagar com PIX</h2>
+
+    <div class="qr">
+      <img id="qrPix" style="width:100%">
+    </div>
+
+    <button onclick="pagarPix()">💳 Abrir PIX no Banco</button>
+
+    <a id="btnWhats" class="whats" target="_blank">
+      📲 Enviar pedido no WhatsApp
+    </a>
+
+    <button class="secundario" onclick="voltar()">Voltar</button>
+  </div>
+
+</div>
+
+<script>
+// PIX
+const PIX_CODE = "00020126430014BR.GOV.BCB.PIX0121andrzej8304@uorak.com5204000053039865802BR5925Jean Carlos Ferreira de S6009SAO PAULO62140510H8sbGl9Ydx63047652";
+const PIX_LINK = "pix:" + PIX_CODE;
+
+// WHATSAPP
+const WHATS_NUMERO = "5522974024821";
+
+let operadora = "CLARO";
+
+function loginAdmin(){
+  if(senhaAdmin.value==="1234"){
+    telaLogin.classList.add("hidden");
+    telaApp.classList.remove("hidden");
+  }else alert("Senha incorreta");
+}
+
+function setOp(op,el){
+  operadora = op;
+  document.querySelectorAll(".op").forEach(o=>o.classList.remove("ativa"));
+  el.classList.add("ativa");
+}
+
+function confirmar(){
+  if(!numero.value){
+    alert("Digite o número");
+    return;
+  }
+
+  const msg =
+    `NARY RECARGA%0A`+
+    `Operadora: ${operadora}%0A`+
+    `Número: ${numero.value}%0A`+
+    `Valor: R$${valor.value}`;
+
+  btnWhats.href = `https://wa.me/${WHATS_NUMERO}?text=${msg}`;
+
+  qrPix.src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
+    encodeURIComponent(PIX_CODE);
+
+  telaApp.classList.add("hidden");
+  telaPagamento.classList.remove("hidden");
+}
+
+function pagarPix(){
+  window.open(PIX_LINK,"_blank");
+}
+
+function voltar(){
+  telaPagamento.classList.add("hidden");
+  telaApp.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
